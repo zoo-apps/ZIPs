@@ -5,7 +5,7 @@ import { useCallback, useEffect, useState } from 'react';
 import { useRouter, usePathname } from 'next/navigation';
 import { Command as CommandPrimitive } from 'cmdk';
 import * as Dialog from '@radix-ui/react-dialog';
-import { Search, FileText, Github, MessageSquare, ArrowRight, Hash, BookOpen, Layers, Gamepad2, Bot, Coins, Settings, Leaf, FlaskConical, Image } from 'lucide-react';
+import { Search, FileText, GitBranch, MessageSquare, ArrowRight, Hash, BookOpen, Layers, Gamepad2, Bot, Coins, Settings, Leaf, FlaskConical, Image } from 'lucide-react';
 import { cn } from '@/lib/utils';
 
 interface SearchResult {
@@ -125,7 +125,7 @@ export function SearchDialog() {
           id: 'edit-github',
           label: 'Edit on GitHub',
           description: `Edit ZIP-${currentZIP} source`,
-          icon: <Github className="h-4 w-4" />,
+          icon: <GitBranch className="h-4 w-4" />,
           action: () => window.open(`https://github.com/zoo-labs/zips/edit/main/ZIPs/zip-${currentZIP}.md`, '_blank'),
           keywords: ['edit', 'github', 'source', 'modify'],
         },
