@@ -42,15 +42,15 @@ Zoo Labs Foundation publishes academic and technical papers documenting the rese
 
 ## ZIP Index
 
-147 proposals. Generated from the ZIP frontmatter by `scripts/index.py` -- edit the ZIP, not this table.
+148 proposals. Generated from the ZIP frontmatter by `scripts/index.py` -- edit the ZIP, not this table.
 
 `status:` is one word for a whole proposal, so it cannot say that Go has a thing and Rust does not. A ZIP may also carry `implementation-go`, `implementation-cpp`, `implementation-rust`. An empty cell is not `none` -- it means nobody has read that runtime yet, and the two are counted apart here.
 
 | | shipped | partial | none | not assessed |
 |:--|--:|--:|--:|--:|
-| Go | 0 | 11 | 4 | 132 |
-| C++ | 0 | 2 | 0 | 145 |
-| Rust | 0 | 3 | 0 | 144 |
+| Go | 0 | 12 | 4 | 132 |
+| C++ | 0 | 3 | 0 | 145 |
+| Rust | 0 | 4 | 0 | 144 |
 
 | Number | Title | Type | Status | Go | C++ | Rust |
 |:-------|:------|:-----|:-------|:--|:--|:--|
@@ -199,6 +199,7 @@ Zoo Labs Foundation publishes academic and technical papers documenting the rese
 | [ZIP-0818](./ZIPs/zip-0818-bridge-pq-only-profile.md) | Bridge PQ-Only Profile — Zoo mirror of HIP-0103 | Standards Track | Draft | - | - | - |
 | [ZIP-0819](./ZIPs/zip-0819-governance-upgrade-keys.md) | Governance / Upgrade Keys — Zoo mirror of HIP-0098 | Standards Track | Draft | - | - | - |
 | [ZIP-0820](./ZIPs/zip-0820-contract-auth-via-zchain-proof.md) | Contract Auth via Z-Chain Proof — Zoo mirror of HIP-0104 | Standards Track | Draft | - | - | - |
+| [ZIP-0821](./ZIPs/zip-0821-multi-client-protocol-interoperability-vm-abi-and-conformance.md) | Multi-Client Protocol Interoperability, VM ABI, and Confo... | Standards Track | Draft | partial | partial | partial |
 | [ZIP-0901](./ZIPs/zip-0901-beluga-l3-thinking-chain-architecture.md) | Beluga L3 Thinking-Chain Architecture | Standards Track | Draft | partial | - | - |
 | [ZIP-0902](./ZIPs/zip-0902-proof-of-thought-receipts-on-zoo.md) | Proof-of-Thought Receipts on Zoo | Standards Track | Draft | none | - | - |
 ## ZIP Process
