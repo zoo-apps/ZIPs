@@ -42,15 +42,15 @@ Zoo Labs Foundation publishes academic and technical papers documenting the rese
 
 ## ZIP Index
 
-146 proposals. Generated from the ZIP frontmatter by `scripts/index.py` -- edit the ZIP, not this table.
+147 proposals. Generated from the ZIP frontmatter by `scripts/index.py` -- edit the ZIP, not this table.
 
 `status:` is one word for a whole proposal, so it cannot say that Go has a thing and Rust does not. A ZIP may also carry `implementation-go`, `implementation-cpp`, `implementation-rust`. An empty cell is not `none` -- it means nobody has read that runtime yet, and the two are counted apart here.
 
 | | shipped | partial | none | not assessed |
 |:--|--:|--:|--:|--:|
-| Go | 0 | 10 | 4 | 132 |
-| C++ | 0 | 0 | 0 | 146 |
-| Rust | 0 | 1 | 0 | 145 |
+| Go | 0 | 11 | 4 | 132 |
+| C++ | 0 | 2 | 0 | 145 |
+| Rust | 0 | 3 | 0 | 144 |
 
 | Number | Title | Type | Status | Go | C++ | Rust |
 |:-------|:------|:-----|:-------|:--|:--|:--|
@@ -65,7 +65,7 @@ Zoo Labs Foundation publishes academic and technical papers documenting the rese
 | [ZIP-0011](./ZIPs/zip-0011-spatial-web-active-inference-and-agent-to-agent-economies-for-zoo-ai.md) | Spatial Web, Active Inference, and Agent-to-Agent Economi... | Standards Track | Draft | - | - | - |
 | [ZIP-0012](./ZIPs/zip-0012-lp-integration-chain-agnostic-ai-standards.md) | LP (Lux Proposals) Integration - Chain-Agnostic AI Standards | Standards Track | Draft | - | - | - |
 | [ZIP-0014](./ZIPs/zip-0014-zoo-kms-integration-via-lux-kms.md) | Zoo KMS Integration via Lux KMS | Infrastructure | Final | partial | - | - |
-| [ZIP-0015](./ZIPs/zip-0015-zoo-l2-chain-architecture.md) | Zoo L2 Chain Architecture | Standards Track | Final | partial | - | - |
+| [ZIP-0015](./ZIPs/zip-0015-zoo-l2-chain-architecture.md) | Zoo Sovereign L1 Chain Architecture | Standards Track | Final | partial | partial | partial |
 | [ZIP-0016](./ZIPs/zip-0016-zoo-token-economics.md) | ZOO Token Economics | Standards Track | Draft | - | - | - |
 | [ZIP-0017](./ZIPs/zip-0017-dao-governance-framework.md) | DAO Governance Framework | Standards Track | Draft | - | - | - |
 | [ZIP-0018](./ZIPs/zip-0018-treasury-management-protocol.md) | Treasury Management Protocol | Standards Track | Draft | - | - | - |
@@ -89,6 +89,7 @@ Zoo Labs Foundation publishes academic and technical papers documenting the rese
 | [ZIP-0036](./ZIPs/zip-0036-zoo-dao-safe-and-foundation-ownership.md) | Zoo DAO Safe & Zoo Z Safe — Foundation Ownership | Standards Track | Draft | - | - | - |
 | [ZIP-0037](./ZIPs/zip-0037-azorius-sub-dao-structure.md) | Azorius Sub-DAO Structure | Standards Track | Draft | - | - | - |
 | [ZIP-0042](./ZIPs/zip-0042-cross-ecosystem-interoperability-standard.md) | Cross-Ecosystem Interoperability Standard | Standards Track | Draft | - | - | - |
+| [ZIP-0043](./ZIPs/zip-0043-joint-multi-client-conformance.md) | Joint Multi-Client Conformance | Standards Track | Draft | partial | partial | partial |
 | [ZIP-0100](./ZIPs/zip-0100-zoo-contract-registry.md) | Zoo Contract Registry | Standards Track | Living | - | - | - |
 | [ZIP-0101](./ZIPs/zip-0101-conservation-bond-protocol.md) | Conservation Bond Protocol | Standards Track | Draft | - | - | - |
 | [ZIP-0102](./ZIPs/zip-0102-impact-yield-vaults.md) | Impact Yield Vaults | Standards Track | Draft | - | - | - |
