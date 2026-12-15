@@ -1,21 +1,34 @@
 ---
 zip: 15
-title: "Zoo L2 Chain Architecture"
-description: "Zoo Network operates as an L2 chain on the Lux Network, inheriting security from primary network validators"
+title: "Zoo Sovereign L1 Chain Architecture"
+description: "Zoo Network operates as a sovereign L1 chain under Quasar consensus (LP-0110) and LP-1030 canonical genesis (200200/200201/200202, ProfileID 0x04)"
 author: "Zoo Labs Foundation"
 status: Final
 implementation-go: partial
+implementation-rust: partial
+implementation-cpp: partial
 type: "Standards Track"
 category: "Core"
 created: 2025-12-27
+updated: 2026-12-15
 requires: []
-related-lps: [LP-0011]
+related-lps: [LP-0045, LP-0110, LP-0280, LP-1030, LP-4970]
 ---
-# ZIP-0015: Zoo L2 Chain Architecture
+# ZIP-0015: Zoo Sovereign L1 Chain Architecture
 
 ## Abstract
 
-Zoo Network operates as an L2 chain on the Lux Network, meaning it is validated by the Lux primary network validators rather than maintaining its own independent validator set. This architecture provides Zoo with inherited security from the primary network while reducing operational complexity and enabling faster ecosystem growth.
+> **Architecture Update (2026-12-15):** Zoo has graduated from its initial L2 /
+> legacy `nova` specification to **sovereign L1** status under **Quasar
+> consensus** (`LP-0100`/`LP-0110`) and canonical genesis registration
+> (`LP-1030`, `registries/networks.v1.json`), with `ProfileID = 0x04`
+> (`ZOO_STRICT_PQ`) and full 3-client conformance (`luxd`, `hanzod`, `zood`)
+> adopted via [ZIP-0043](./zip-0043-joint-multi-client-conformance.md).
+
+Zoo Network operates as a sovereign L1 chain in the Lux ecosystem with its own
+independent validator set, Quasar ⅔-stake finality (`LP-0110`), brand-owned
+genesis in `zooai/universe/configs/genesis/`, and native Warp cross-chain
+interoperability with Lux Primary and Hanzo Sovereign L1.
 
 ## Motivation
 
@@ -34,29 +47,39 @@ Zoo Labs Foundation chose the L2 model for several strategic reasons:
 ```yaml
 chain:
   name: Zoo
-  type: L2
-  chainId: 200200
+  type: L1
+  chainId: 200200 # mainnet (200201 testnet, 200202 devnet)
+  profileId: "0x04" # ZOO_STRICT_PQ (LP-1030 / ZIP-0043)
   ticker: ZOO
   
 validation:
-  type: primary-network
-  inheritSecurity: true
+  type: independent
+  minValidators: 4
+  stakingToken: ZOO
   
 consensus:
-  engine: nova
-  parameters: inherit
+  engine: quasar # supersedes legacy nova (LP-0100 / LP-0110)
+  transport: zap # NODE_PQ_HANDSHAKE_V1 (LP-10602)
+  finalityThreshold: "2/3-stake"
 ```
 
 ### Genesis Configuration
+
+Authoritative Zoo genesis artifacts live in `zooai/universe/configs/genesis/{mainnet,testnet,devnet}/genesis.json`
+per `LP-1030` and `registries/networks.v1.json`:
 
 ```json
 {
   "config": {
     "chainId": 200200,
-    "chainType": "L2",
+    "chainType": "L1",
     "validatorSet": {
-      "type": "primary-network",
-      "inheritSecurity": true
+      "type": "independent",
+      "minValidators": 4
+    },
+    "consensus": {
+      "engine": "quasar",
+      "profileId": "0x04"
     }
   },
   "timestamp": "0x0",
@@ -71,17 +94,18 @@ consensus:
 
 ### Network Endpoints
 
-| Network | Chain ID | RPC Endpoint |
-|---------|----------|--------------|
-| Mainnet | 200200 | `https://api.zoo.network/v1/chain/zoo/rpc` |
-| Testnet | 200201 | `https://testnet.zoo.network/v1/chain/zootest/rpc` |
+| Network | Lux `networkID` | EVM Chain ID | Canonical RPC Endpoint (`LP-0280`) |
+|---------|---:|---:|---|
+| Mainnet | 1 | 200200 | `https://api.zoo.network/v1/chain/zoo/rpc` |
+| Testnet | 2 | 200201 | `https://testnet.zoo.network/v1/chain/zoo-testnet/rpc` |
+| Devnet  | 3 | 200202 | `https://devnet.zoo.network/v1/chain/zoo-devnet/rpc` |
 
 ### Validation Model
 
-As an L2, Zoo transactions are validated by Lux primary network validators:
+As a sovereign L1 (`LP-0110`, `LP-1030`, `LP-1020`), Zoo transactions are validated by Zoo's independent Quasar validator set:
 
 ```
-User Transaction → Zoo Chain → Primary Network Validators → Consensus → Finality
+User Transaction → Zoo Sovereign L1 → Zoo Quasar Validators (2/3-stake) → Finality
 ```
 
 **Benefits:**
@@ -142,14 +166,12 @@ This would require:
 
 ### Comparison with Hanzo
 
-Zoo and Hanzo represent the two chain models:
+Both Zoo and Hanzo now operate as sovereign L1s registered under `LP-1030` (`registries/networks.v1.json`) and qualified across Go (`luxd`), Rust (`hanzod`), and C++ (`zood`) per `LP-0045`:
 
-| Chain | Type | Validators | Use Case |
-|-------|------|------------|----------|
-| **Zoo** | L2 | Primary network | Conservation, community AI |
-| **Hanzo** | L1 | Own set | AI compute, sovereignty |
-
-This allows Lux ecosystem to demonstrate and optimize both approaches.
+| Chain | Type | Validators | Profile ID | Use Case |
+|-------|------|------------|------------|----------|
+| **Zoo** | Sovereign L1 | Independent Quasar set | `0x04` (`ZOO_STRICT_PQ`) | Conservation, DeSci, community AI |
+| **Hanzo** | Sovereign L1 | Independent Quasar set | `0x05` (`HANZO_STRICT_PQ`) | AI compute, PoAI settlement |
 
 ## Security Considerations
 
@@ -190,8 +212,12 @@ Zoo follows the L2 specification defined in LP-0011:
 
 ## References
 
-- [LP-0011: Chain Types Specification](https://lps.lux.network/lp-0011)
+- [LP-0045: Joint Multi-Client Conformance Standard](https://lps.lux.network/lp-0045)
+- [LP-0110: Quasar Unified Consensus Protocol](https://lps.lux.network/lp-0110)
+- [LP-0280: Canonical Node RPC Conformance Standard](https://lps.lux.network/lp-0280)
+- [LP-1030: Genesis Canonical Shape](https://lps.lux.network/lp-1030)
 - [ZIP-0000: Zoo Ecosystem Architecture](./zip-0000-zoo-ecosystem-architecture-framework.md)
+- [ZIP-0043: Joint Multi-Client Conformance](./zip-0043-joint-multi-client-conformance.md)
 - [HIP-0101: Hanzo-Lux Bridge Protocol](https://hips.hanzo.ai/hip-0101)
 
 ## Copyright
