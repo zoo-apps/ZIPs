@@ -9,6 +9,7 @@ category: Core
 network: Zoo Network
 mirrors: HIP-0088
 created: 2026-05-11
+updated: 2026-12-17
 tags: [pq, ml-kem, kem, session, handshake, zap, mirror, hip-0088]
 requires: [14, 809]
 related-lps: [LP-022, LP-072, LP-175]
@@ -52,11 +53,10 @@ ForbidFallbacks:     true
   via type alias.
 - KEM session primitives: `luxfi/node/network/kem/scheme.go`. Handshake
   state machine: `luxfi/node/network/peer/handshake.go`.
-- Zoo validator-to-validator gossip on `ZOO_STRICT_PQ` MUST use
-  ML-KEM-768 minimum; conservation-oracle MPC, treasury, and
-  cross-ecosystem bridge sessions use ML-KEM-1024.
+- Zoo validator-to-validator gossip and internal service-to-service / Quasar HA / ZAP transport (`zap-proto.io/go@v1.9.7+`, `hanzo.ai/ha@v1.1.3+`) standardize on **Pure-PQ `TLS 1.3 + FIPS 203 MLKEM1024 + FIPS 204 ML-DSA-65/87`** mTLS per [ZIP-0823](./zip-0823-unified-pq-quasar-ha-zapdb-and-production-standard.md) (`2.04 ms` verified M1 Max handshake).
+- Public edge ingress (`zoo.network` and public Zoo services) uses **`TLS 1.3 + X25519MLKEM768`** — zero `P-256`, zero `TLS 1.2`.
 - Session key rotation: 1 hour or 2^28 records.
-- Classical X25519 is refused under `ZOO_STRICT_PQ`.
+- Classical `P-256`/`P-384`/`P-521`, ECDSA, RSA, X25519-only, and `TLS 1.2` are refused under `ZOO_STRICT_PQ` and [ZIP-0823](./zip-0823-unified-pq-quasar-ha-zapdb-and-production-standard.md).
 
 ## Compliance
 
@@ -77,6 +77,7 @@ process.
 - LP-022 — ZAP wire baseline.
 - LP-072 — ML-KEM primitive.
 - ZIP-0014 — Zoo KMS Integration via Lux KMS.
+- [ZIP-0823](./zip-0823-unified-pq-quasar-ha-zapdb-and-production-standard.md) — Unified Post-Quantum Transport, Quasar HA, ZapDB Storage, and Production Workload Standard.
 - NIST FIPS 203, FIPS 204, FIPS 202, SP 800-185, SP 800-57.
 - `luxfi/consensus/config/pq_mode.go` — canonical `KeyExchangeID`.
 - `luxfi/node/network/kem/`, `luxfi/node/network/peer/handshake.go`.
