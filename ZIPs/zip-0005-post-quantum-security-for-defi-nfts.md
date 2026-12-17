@@ -7,6 +7,7 @@ category: Security
 status: Final
 implementation-go: partial
 created: 2024-12-20
+updated: 2026-12-17
 requires: []
 related-hips: [HIP-5]
 related-lps: [LP-100]
@@ -193,6 +194,13 @@ class PQCGameItem {
 - Full quantum resistance
 - Legacy bridge for old assets
 
+### Two-Tier Post-Quantum Transport & Runtime Binding (ZIP-0823)
+
+All Zoo production transport, consensus, and storage layers enforcing ZIP-0005 MUST conform to the binding two-tier profile in [ZIP-0823](./zip-0823-unified-pq-quasar-ha-zapdb-and-production-standard.md):
+
+- **Tier 1 (Internal Service Mesh, ZAP, Quasar HA & Replication — Pure-PQ)**: `TLS 1.3 + FIPS 203 MLKEM1024 + FIPS 204 ML-DSA-65/87` mTLS via `zap-proto.io/go@v1.9.7+` and `hanzo.ai/ha@v1.1.3+`. `P-256`, `P-384`, `P-521`, ECDSA, RSA, X25519-only, and `TLS 1.2` (or lower) are banned and fail closed.
+- **Tier 2 (Public Edge — `zoo.network` & Zoo Services)**: `TLS 1.3 + X25519MLKEM768` across all public endpoints — zero `P-256`, zero `TLS 1.2`.
+
 ### Privacy Tiers
 
 | Tier | Application | Protection Level |
@@ -308,8 +316,8 @@ class PQCGameItem {
 1. [LP-100: NIST PQC Integration for Lux](https://github.com/luxfi/lps/blob/main/LPs/lp-100.md)
 2. [HIP-5: Post-Quantum Security for AI](https://github.com/hanzoai/hips/blob/main/HIPs/hip-5.md)
 3. [NIST PQC Standards](https://csrc.nist.gov/projects/post-quantum-cryptography)
-4. [ZIP-0: Zoo Ecosystem Architecture](./zip-0.md)
-5. [ZIP-1: HLLMs for Zoo](./zip-1.md)
+4. [ZIP-0: Zoo Ecosystem Architecture](./zip-0000-zoo-ecosystem-architecture-framework.md)
+5. [ZIP-0823: Unified Post-Quantum Transport, Quasar HA, ZapDB Storage, and Production Workload Standard](./zip-0823-unified-pq-quasar-ha-zapdb-and-production-standard.md)
 
 ## Copyright
 

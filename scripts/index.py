@@ -52,7 +52,7 @@ REFERENCE_RUNTIME = 'go'
 
 # A floor, not a count. Raise it deliberately when ZIPs are added; a run that
 # sees fewer files than this has lost part of the corpus and must not write.
-FLOOR = 149
+FLOOR = 150
 
 NAME = re.compile(r'^zip-(\d{4})-[a-z0-9-]+\.md$')
 

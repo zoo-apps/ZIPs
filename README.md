@@ -42,15 +42,15 @@ Zoo Labs Foundation publishes academic and technical papers documenting the rese
 
 ## ZIP Index
 
-149 proposals. Generated from the ZIP frontmatter by `scripts/index.py` -- edit the ZIP, not this table.
+150 proposals. Generated from the ZIP frontmatter by `scripts/index.py` -- edit the ZIP, not this table.
 
 `status:` is one word for a whole proposal, so it cannot say that Go has a thing and Rust does not. A ZIP may also carry `implementation-go`, `implementation-cpp`, `implementation-rust`. An empty cell is not `none` -- it means nobody has read that runtime yet, and the two are counted apart here.
 
 | | shipped | partial | none | not assessed |
 |:--|--:|--:|--:|--:|
-| Go | 0 | 13 | 4 | 132 |
-| C++ | 0 | 4 | 0 | 145 |
-| Rust | 0 | 5 | 0 | 144 |
+| Go | 2 | 13 | 4 | 131 |
+| C++ | 0 | 5 | 0 | 145 |
+| Rust | 0 | 6 | 0 | 144 |
 
 | Number | Title | Type | Status | Go | C++ | Rust |
 |:-------|:------|:-----|:-------|:--|:--|:--|
@@ -181,7 +181,7 @@ Zoo Labs Foundation publishes academic and technical papers documenting the rese
 | [ZIP-0800](./ZIPs/zip-0800-zoo-lux-bridge-protocol.md) | Zoo-Lux Bridge Protocol | Standards Track | Draft | - | - | - |
 | [ZIP-0801](./ZIPs/zip-0801-zoo-hanzo-settlement-integration.md) | Zoo-Hanzo Settlement Integration | Standards Track | Draft | - | - | - |
 | [ZIP-0802](./ZIPs/zip-0802-omnichain-teleport.md) | Zoo Omnichain Teleport Extension | Standards Track | Final | - | - | - |
-| [ZIP-0803](./ZIPs/zip-0803-encrypted-streaming-replication.md) | Encrypted Streaming Replication for Zoo Services | Standards Track | Final | - | - | - |
+| [ZIP-0803](./ZIPs/zip-0803-encrypted-streaming-replication.md) | Encrypted Streaming Replication for Zoo Services | Standards Track | Final | shipped | - | - |
 | [ZIP-0804](./ZIPs/zip-0804-zoo-l1-graduation.md) | Zoo L1 Graduation | Standards Track | Draft | partial | - | - |
 | [ZIP-0805](./ZIPs/zip-0805-zoo-dex.md) | Zoo DEX (V2/V3 Native, V4 Lux DEX Precompile) | Standards Track | Draft | partial | - | - |
 | [ZIP-0806](./ZIPs/zip-0806-zoo-ai-desktop.md) | Zoo AI Desktop | Standards Track | Draft | - | - | partial |
@@ -201,6 +201,7 @@ Zoo Labs Foundation publishes academic and technical papers documenting the rese
 | [ZIP-0820](./ZIPs/zip-0820-contract-auth-via-zchain-proof.md) | Contract Auth via Z-Chain Proof — Zoo mirror of HIP-0104 | Standards Track | Draft | - | - | - |
 | [ZIP-0821](./ZIPs/zip-0821-multi-client-protocol-interoperability-vm-abi-and-conformance.md) | Multi-Client Protocol Interoperability, VM ABI, and Confo... | Standards Track | Draft | partial | partial | partial |
 | [ZIP-0822](./ZIPs/zip-0822-tri-network-co-validation-poai-and-pq-public-goods.md) | Tri-Network Co-Validation, Shared Open AI Mining (PoAI), ... | Standards Track | Draft | partial | partial | partial |
+| [ZIP-0823](./ZIPs/zip-0823-unified-pq-quasar-ha-zapdb-and-production-standard.md) | Unified Post-Quantum Transport, Quasar HA, ZapDB Storage,... | Standards Track | Final | shipped | partial | partial |
 | [ZIP-0901](./ZIPs/zip-0901-beluga-l3-thinking-chain-architecture.md) | Beluga L3 Thinking-Chain Architecture | Standards Track | Draft | partial | - | - |
 | [ZIP-0902](./ZIPs/zip-0902-proof-of-thought-receipts-on-zoo.md) | Proof-of-Thought Receipts on Zoo | Standards Track | Draft | none | - | - |
 ## ZIP Process

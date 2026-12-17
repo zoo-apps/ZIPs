@@ -7,8 +7,13 @@ status: Final
 type: Standards Track
 category: ZRC
 created: 2026-04-09
+updated: 2026-12-17
+implementation-go: shipped
+repository: https://github.com/luxfi/zapdb
 tags: [encryption, replication, sqlite, zapdb, age, pq, s3, infrastructure]
 requires: [0, 5, 800]
+related-lps: [LP-102, LP-0400]
+related-hips: [HIP-0302, HIP-1482]
 ---
 # ZIP-0803: Encrypted Streaming Replication for Zoo Services
 
@@ -17,17 +22,17 @@ requires: [0, 5, 800]
 This proposal specifies end-to-end post-quantum encrypted streaming replication for two storage engines used across the Zoo ecosystem:
 
 1. **SQLite** (WAL-based) — used by Base-powered services (IAM, KMS, marketplace, governance)
-2. **ZapDB** (incremental backup) — used by high-throughput KV workloads (DEX state, bridge relay cache, AI model registry metadata)
+2. **ZapDB (`github.com/luxfi/zapdb@v1.10.7+`)** (incremental backup) — sole canonical embedded KV engine replacing `bbolt`/`boltdb`/`hashicorp/raft-boltdb` across DEX state, bridge relay cache, Quasar HA state, and AI model registry metadata ([ZIP-0823](./zip-0823-unified-pq-quasar-ha-zapdb-and-production-standard.md))
 
-Both engines replicate continuously to S3-compatible object storage on the `zoo-k8s` DOKS cluster. All data at rest in S3 is encrypted with age using ML-KEM-768 + X25519 hybrid keys. Recovery is automatic: pods restore from S3 on startup, eliminating PVC scheduling constraints.
+Both engines replicate continuously to Quasar-fenced S3-compatible object storage (`hanzoai/s3`) across Zoo Kubernetes clusters (AWS + LAN K3s). All data at rest in S3 is encrypted with age using ML-KEM-768 + X25519 hybrid keys, and all internal replication traffic runs over Tier 1 Pure-PQ mTLS (`TLS 1.3 + MLKEM1024 + ML-DSA-65/87`, zero `P-256`, zero `TLS 1.2`). Recovery is automatic: pods restore from S3 on startup, eliminating PVC scheduling constraints.
 
 This ZIP adopts LP-102 (Lux Encrypted Streaming Replication) and HIP-0302 (Hanzo Replicate) for the Zoo ecosystem, adapting paths, key derivation, and service topology to Zoo's infrastructure.
 
 ## Motivation
 
-Zoo services run on the dedicated `zoo-k8s` DOKS cluster (DigitalOcean Kubernetes) across four namespaces: `zoo`, `zoo-devnet`, `zoo-testnet`, `zoo-mainnet`. Storage challenges specific to Zoo:
+Zoo services run on approved Kubernetes clusters (AWS + LAN K3s) across four namespaces: `zoo`, `zoo-devnet`, `zoo-testnet`, `zoo-mainnet`, coordinated under Unified Quasar HA (`hanzo.ai/ha@v1.1.3+`, [ZIP-0823](./zip-0823-unified-pq-quasar-ha-zapdb-and-production-standard.md)). Storage challenges specific to Zoo:
 
-1. **DOKS ephemeral volumes**: DigitalOcean block storage volumes have higher reattach latency than GKE PDs. Eliminating PVCs via S3 replication improves scheduling and recovery time.
+1. **Ephemeral pod storage**: Block volume reattach latency slows failover across multi-node clusters. Eliminating PVCs via S3 replication and Quasar write fencing improves scheduling and recovery time.
 2. **AI model registry**: The Zoo marketplace stores model metadata, ownership records (ZIP-0006), and fine-tuning state (ZIP-0007) in SQLite. Loss of this state requires expensive re-indexing from chain events.
 3. **Bridge relay state**: The Zoo-Lux bridge (ZIP-0800) and omnichain teleport (ZIP-0802) maintain relay state in ZapDB. A relay crash without replication can cause stuck cross-chain transfers.
 4. **Conservation metadata**: Token-bound accounts (ZIP-0703) carry conservation metadata that must survive pod restarts without re-syncing from L1.
@@ -43,7 +48,7 @@ Three independent layers. Identical to LP-102 and HIP-0302.
 |-------|-------|-----------|------------|
 | 1. Disk encryption | SQLite at rest on local disk | sqlcipher (AES-256-CBC, 256K PBKDF2 iterations) | Per-DB passphrase from KMS |
 | 2. S3 encryption | Data at rest in object storage | age v1.3.0+ (ML-KEM-768 + X25519 hybrid) | Per-service age keypair |
-| 3. Transport encryption | Data in flight to S3 | TLS 1.3 (ECDHE + AES-256-GCM) | S3 endpoint certificate |
+| 3. Transport encryption | Data in flight to S3 (internal mesh) | Tier 1 Pure-PQ `TLS 1.3` (`FIPS 203 MLKEM1024` + `FIPS 204 ML-DSA-65/87` mTLS via `zap-proto.io/go@v1.9.7+`); zero `P-256`/ECDSA/RSA/X25519-only/`TLS 1.2` | Internal Pure-PQ mTLS certificate ([ZIP-0823](./zip-0823-unified-pq-quasar-ha-zapdb-and-production-standard.md)) |
 
 ### Per-Principal Key Derivation
 
@@ -86,7 +91,7 @@ s3://zoo-replicate-{env}/{namespace}/{service}/{org_id}/
 
 ### ZapDB Replication
 
-ZapDB instances in Zoo use the ZAP binary format for incremental backup frames, as specified in LP-102.
+ZapDB (`github.com/luxfi/zapdb@v1.10.7+`, replacing `bbolt`/`boltdb`/`hashicorp/raft-boltdb` per [ZIP-0823](./zip-0823-unified-pq-quasar-ha-zapdb-and-production-standard.md); verified M1 Max receipts: `2,033×` faster `WriteTx`, `2.04 ms` Pure-PQ mTLS, `3.43 ms` certified failover) uses the ZAP binary format for incremental backup frames, as specified in LP-102.
 
 **Zoo-specific S3 path convention**:
 
@@ -142,12 +147,12 @@ All 13 cryptographic layers are deployed on devnet, testnet, and mainnet.
 | 1 | Disk encryption | AES-256 sqlcipher, per-principal CEK via HKDF-SHA-256 | Safe (128-bit PQ via Grover bound) | SP 800-57 | Deployed |
 | 2 | Field encryption | AES-256-GCM per sensitive field | Safe (128-bit PQ) | SP 800-38D | Deployed |
 | 3 | S3 backup | age ML-KEM-768+X25519 (`age1pq` recipients) | Safe (FIPS 203) | FIPS 203 | Deployed |
-| 4 | TLS | X25519MLKEM768 first curve (ingress + MPC inter-node) | Safe (hybrid PQ) | FIPS 203 | Deployed |
-| 5 | JWT signing | ML-DSA-65 signing + validation via JWKS | Safe (Module-LWE+SIS) | FIPS 204 | Deployed |
-| 6 | Consensus (Quasar) | BLS + Corona + ML-DSA -- three hardness assumptions | Safe (triple hybrid) | FIPS 204 | Deployed |
+| 4 | TLS (Public Edge) | `TLS 1.3 + X25519MLKEM768` across `zoo.network` and Zoo ingress (zero `P-256`, zero `TLS 1.2`) | Safe (hybrid PQ) | FIPS 203 | Deployed |
+| 5 | JWT signing | Native Hanzo IAM `ML-DSA-65` signing + validation via JWKS | Safe (Module-LWE+SIS) | FIPS 204 | Deployed |
+| 6 | Consensus (Quasar) | BLS + Corona + ML-DSA -- three hardness assumptions; single Quasar HA (`hanzo.ai/ha@v1.1.3+`) | Safe (triple hybrid) | FIPS 204 | Deployed |
 | 7 | EVM tx (Smart Account) | SafeMLDSASigner via ML-DSA precompile (ERC-1271 + ERC-4337) | Safe (FIPS 204) | FIPS 204 | Deployed |
 | 8 | EVM tx (EOA) | secp256k1 ECDSA (wallet compat, PQ finality via Quasar) | Not PQ-safe (mitigated) | -- | EVM constraint |
-| 9 | MPC transport | PQ TLS (X25519MLKEM768) | Safe (hybrid PQ) | FIPS 203 | Deployed |
+| 9 | Internal / MPC transport | Tier 1 Pure-PQ `TLS 1.3 + MLKEM1024 + ML-DSA-65/87` mTLS (`zap-proto.io/go@v1.9.7+`; bans `P-256`/ECDSA/RSA/X25519-only) | Safe (Pure-PQ) | FIPS 203/204 | Deployed |
 | 10 | MPC custody | PQ KEM encrypted key shares + Cloud HSM (FIPS 140-2 L3) | Safe (hardware isolation) | FIPS 203, FIPS 140-2 | Deployed |
 | 11 | Threshold signing | CGGMP21 (ECDSA), FROST (EdDSA), BLS, Corona (PQ lattice) | Safe (Corona PQ) | -- | Deployed |
 | 12 | On-chain precompiles | ML-DSA, ML-KEM, SLH-DSA, Corona, PQCrypto unified | Safe (all three FIPS) | FIPS 203/204/205 | Deployed |
@@ -210,9 +215,12 @@ Four threshold protocols deployed:
 
 Hanzo IAM issues JWT tokens signed with ML-DSA-65 (FIPS 204). JWKS validation uses PQ-safe ML-DSA-65 public keys. EUF-CMA security under Module-LWE and Module-SIS hardness assumptions.
 
-### TLS Post-Quantum
+### TLS Post-Quantum (Two-Tier, ZIP-0823)
 
-All TLS 1.3 connections use X25519MLKEM768 as the first curve. PQ protection for all data in transit.
+Per [ZIP-0823](./zip-0823-unified-pq-quasar-ha-zapdb-and-production-standard.md):
+
+- **Tier 1 (Internal mesh, ZAP, Quasar HA & S3 replication)**: Pure-PQ `TLS 1.3 + FIPS 203 MLKEM1024 + FIPS 204 ML-DSA-65/87` mTLS (`zap-proto.io/go@v1.9.7+`, `hanzo.ai/ha@v1.1.3+`). `P-256`/`P-384`/`P-521`, ECDSA, RSA, X25519-only, and `TLS 1.2` are banned.
+- **Tier 2 (Public edge `zoo.network` & Zoo services)**: `TLS 1.3 + X25519MLKEM768` — zero `P-256`, zero `TLS 1.2`.
 
 ### Harvest-Now-Decrypt-Later: Closed
 
@@ -227,7 +235,7 @@ The full PQ stack closes the HNDL attack vector. An adversary who captures data 
 
 ### emptyDir Replaces PVC
 
-With continuous replication, all Zoo services use `emptyDir` for local storage. S3 is the source of truth. This eliminates DOKS block volume reattach latency and allows pods to schedule on any node in the cluster.
+With continuous replication, all Zoo services use `emptyDir` for local storage. Quasar-fenced S3 is the source of truth. This eliminates block volume reattach latency and allows digest-pinned single workloads to schedule on any node in the cluster.
 
 ### Regulatory Compliance
 
@@ -241,7 +249,7 @@ With continuous replication, all Zoo services use `emptyDir` for local storage. 
 ## Security Considerations
 
 1. **Domain-separated keys**: The `zoo:` HKDF prefix ensures Zoo keys are cryptographically isolated from Lux and Hanzo keys.
-2. **DigitalOcean Spaces**: Zoo uses DO Spaces (S3-compatible) for replication storage. age encryption ensures DO cannot read the data.
+2. **Encrypted S3 object storage**: Zoo replicates to Quasar-fenced S3 storage (`hanzoai/s3` / AWS S3). Client-side `age` PQ encryption ensures object storage backends cannot read plaintext data.
 3. **Bridge relay integrity**: If a bridge relay pod restores from a stale snapshot, it may replay already-processed cross-chain messages. The relay must check on-chain nonces after restore to skip already-confirmed transfers.
 4. **Harvest-now-decrypt-later**: ML-KEM-768 hybrid encryption protects against future quantum attacks on captured S3 objects.
 
@@ -258,8 +266,8 @@ All three proposals share the same encryption layers, key derivation scheme, fra
 |--------|-------------|------------------|----------------|
 | HKDF prefix | `lux:replicate:` | `hanzo:replicate:` | `zoo:replicate:` |
 | S3 bucket | `lux-replicate-{env}` | `hanzo-replicate-{env}` | `zoo-replicate-{env}` |
-| Cluster | GKE (lux-k8s) | DOKS (lux-k8s) | DOKS (zoo-k8s) |
-| Sidecar image | `ghcr.io/luxfi/replicate` | `ghcr.io/hanzoai/replicate` | `ghcr.io/zoolabs/replicate` |
+| Cluster | AWS + LAN K3s | AWS + LAN K3s | AWS + LAN K3s |
+| Sidecar image (digest-pinned multi-arch) | `ghcr.io/luxfi/replicate@sha256:...` | `ghcr.io/hanzoai/replicate@sha256:...` | `ghcr.io/zooai/replicate@sha256:...` |
 
 ## Reference Implementation
 
@@ -269,6 +277,7 @@ Full LaTeX specification:
 
 Reference implementations (upstream):
 
+- `luxfi/zapdb` (`v1.10.7+`) — Native embedded KV engine replacing `bbolt` ([ZIP-0823](./zip-0823-unified-pq-quasar-ha-zapdb-and-production-standard.md))
 - `luxfi/replicate` — SQLite WAL replication sidecar (Go)
 - `luxfi/zapdb-replicator` — ZapDB frame replication sidecar (Go)
 - `luxfi/age` — age encryption with ML-KEM-768 hybrid support (Go)

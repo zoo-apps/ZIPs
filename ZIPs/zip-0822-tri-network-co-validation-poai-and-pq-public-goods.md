@@ -84,6 +84,7 @@ Zoo nodes participate directly in **Shared Open AI Mining (PoAI)** ([ZIP-0419](.
 Zoo inherits its post-quantum finality and transport security directly from Lux (`LP-0185`, `LP-4030`, `LP-4450`, `LP-4900`, `LP-4910`):
 
 - **Strict-PQ Mainnet Lock**: `zoo-mainnet` (`200200`) enforces `ProfileID = 0x04` (`ZOO_STRICT_PQ`, [ZIP-0820](./zip-0820-contract-auth-via-zchain-proof.md), `LP-4970`) with `ML-DSA-65` / Pulsar threshold finality and `NODE_PQ_HANDSHAKE_V1` transport encryption — zero classical fallback.
+- **Unified Production Alignment ([ZIP-0823](./zip-0823-unified-pq-quasar-ha-zapdb-and-production-standard.md))**: All Zoo production services co-validated under ZIP-0822 bind to [ZIP-0823](./zip-0823-unified-pq-quasar-ha-zapdb-and-production-standard.md): Two-Tier PQ cryptography (Pure-PQ `TLS 1.3 + MLKEM1024 + ML-DSA-65/87` internal via `zap-proto.io/go@v1.9.7+` and `hanzo.ai/ha@v1.1.3+`, banning `P-256`/ECDSA/RSA/X25519-only/`TLS 1.2`; `TLS 1.3 + X25519MLKEM768` at public edge), native `github.com/luxfi/zapdb@v1.10.7+` replacing `bbolt` (verified M1 Max receipts: `2,033×` faster `WriteTx`, `2.04 ms` Pure-PQ mTLS, `3.43 ms` certified failover), native Hanzo IAM `ML-DSA-65` JWTs, digest-pinned multi-arch single workloads, `hanzoai/tasks` scheduling, and `kata-clh` microVM isolation for untrusted compute and builds.
 - **Public-Goods Funding Alignment**: Co-validation unites Lux's PQ consensus security with Zoo's 501(c)(3) public-goods mandate ([ZIP-0019](./zip-0019-validator-rewards-conservation-split.md)), directing ecosystem validator splits and PoAI public-goods allocations to open-source cryptography, open model research (**Zen**, **Enso**, **Kai**), and decentralized wildlife conservation science.
 
 ### 5. Verified Reference Fleet Evidence (`2026-12-17 UTC`)
@@ -117,6 +118,7 @@ The tri-network single-Quasar stack specified here and in `LP-0185` / `LP-0400` 
 - [ZIP-0419](./zip-0419-proof-of-ai-consensus.md): Proof of AI (PoAI)
 - [ZIP-0806](./zip-0806-zoo-ai-desktop.md): Zoo AI Desktop
 - [ZIP-0821](./zip-0821-multi-client-protocol-interoperability-vm-abi-and-conformance.md): Multi-Client Protocol Interoperability, VM ABI, and Conformance
+- [ZIP-0823](./zip-0823-unified-pq-quasar-ha-zapdb-and-production-standard.md): Unified Post-Quantum Transport, Quasar HA, ZapDB Storage, and Production Workload Standard
 
 ## Copyright
 
