@@ -1,7 +1,7 @@
 ---
 zip: 0823
 title: "Unified Post-Quantum Transport, Quasar HA, ZapDB Storage, and Production Workload Standard"
-description: "Binding Zoo production standard aligning with Hanzo and Lux: Two-Tier Post-Quantum Cryptography (Pure-PQ MLKEM1024 + ML-DSA-65/87 internal, X25519MLKEM768 edge, hard ban on P-256/ECDSA/RSA/TLS 1.2), Unified Quasar HA via hanzo.ai/ha@v1.1.3+ and zap-proto.io/go@v1.9.7+, native luxfi/zapdb@v1.10.7+ replacing bbolt, native Hanzo IAM JWTs, digest-pinned multi-arch single workloads, hanzoai/tasks scheduling, and Kata kata-clh microVM isolation."
+description: "Binding Zoo production standard aligning with Hanzo and Lux: Two-Tier Post-Quantum Cryptography (Pure-PQ MLKEM1024 + ML-DSA-65/87 internal, X25519MLKEM768 edge, hard ban on P-256/ECDSA/RSA/TLS 1.2), Unified Quasar HA via hanzo.ai/ha@v1.1.3+ and zap-proto.io/go@v1.9.7+, native luxfi/zapdb@v1.10.7+ replacing bbolt, native Hanzo IAM JWTs, sovereign oci.hanzo.ai-only digest-pinned multi-arch single workloads (banning ghcr.io), hanzoai/tasks scheduling, and Kata kata-clh microVM isolation."
 author: "Zoo Labs Foundation"
 status: Final
 type: Standards Track
@@ -29,7 +29,7 @@ ZIP-0823 establishes Zoo Network's binding production alignment with the unified
    - **Public edge (Hybrid-PQ)**: `TLS 1.3` with **`X25519MLKEM768`** across `zoo.network`, `*.zoo.network`, `*.zoo.ngo`, and all public Zoo HTTPS/RPC endpoints — zero `P-256`, zero `TLS 1.2`.
 2. **Unified Quasar HA**: One Quasar HA consensus and epoch-fencing authority (`hanzo.ai/ha@v1.1.3+`) across all Zoo L2, PoAI, explorer, bridge, and data services — zero Raft, Redis Sentinel, or Apache ZooKeeper / ClickHouse Keeper sprawl.
 3. **Native `luxfi/zapdb` Embedded Storage (Ban `bbolt`)**: `github.com/luxfi/zapdb@v1.10.7+` replaces `bbolt`, `boltdb`, and `hashicorp/raft-boltdb` across every Zoo repository and runtime, backed by verified Apple M1 Max receipts (**`2,033×` faster `WriteTx`**, **`2.04 ms` Pure-PQ mTLS**, **`3.43 ms` certified failover**).
-4. **Native IAM, One-Workload, One-Scheduler & Kata MicroVM Isolation**: Native Hanzo IAM (`hanzo.id`) `ML-DSA-65` JWTs only, digest-pinned multi-arch (`linux/amd64`, `linux/arm64`) single workloads per service (`ghcr.io/zooai/*`), `hanzoai/tasks` as the single canonical scheduler, and Kata Containers (`kata-clh`) microVMs for all untrusted compute and builds.
+4. **Native IAM, Sovereign `oci.hanzo.ai` Registry Only, One-Workload, One-Scheduler & Kata MicroVM Isolation**: Native Hanzo IAM (`hanzo.id`) `ML-DSA-65` JWTs only, digest-pinned multi-arch (`linux/amd64`, `linux/arm64`) single workloads per service hosted exclusively on the sovereign, S3-backed, IAM-gated **`oci.hanzo.ai`** registry (`oci.hanzo.ai/zooai/*`; `ghcr.io` and external third-party registries banned for production), `hanzoai/tasks` as the single canonical scheduler, and Kata Containers (`kata-clh`) microVMs for all untrusted compute and builds.
 
 ## Motivation
 
@@ -101,9 +101,9 @@ Every production Zoo deployment MUST enforce four operational invariants:
    - All human, API, and service-to-service authorization in Zoo MUST validate native **Hanzo IAM (`hanzo.id`)** JWTs signed with **FIPS 204 `ML-DSA-65`** against canonical IAM JWKS endpoints.
    - Bespoke authentication middleware, local password stores, static shared admin tokens, custom OTP flows, and competing auth gates are prohibited.
    - SuperAdmin privilege MUST be evaluated by one predicate everywhere: IAM-validated `owner == "admin"` in the reserved admin organization (organization-level `isAdmin` MUST NOT grant SuperAdmin).
-2. **One-Workload Per Service & Digest-Pinned Multi-Arch Images**:
+2. **One-Workload Per Service & Sovereign `oci.hanzo.ai` Digest-Pinned Multi-Arch Images**:
    - Each Zoo service MUST run as **one canonical workload** per environment — no duplicate deployments, shadow legacy stacks, or competing ingress controllers (`hanzoai/ingress` / `gateway` only; no ad-hoc nginx/caddy substitutes).
-   - Every container image MUST be built multi-arch (**`linux/amd64` + `linux/arm64`**) under `ghcr.io/zooai/*` and referenced in production manifests exclusively by immutable SHA-256 digest (`ghcr.io/zooai/<service>@sha256:<digest>`). Floating tags (`:latest`, `:main`, or unpinned semver tags) MUST be rejected by deployment validation.
+   - Every production container image MUST be built multi-arch (**`linux/amd64` + `linux/arm64`**), published exclusively to the sovereign, S3-backed, Hanzo IAM-gated **`oci.hanzo.ai`** registry under `oci.hanzo.ai/zooai/*`, and referenced in production manifests exclusively by immutable SHA-256 digest (`oci.hanzo.ai/zooai/<service>@sha256:<digest>`). External third-party registries — specifically `ghcr.io` — are **BANNED** for production images, and floating tags (`:latest`, `:main`, or unpinned semver tags) MUST be rejected by deployment validation.
 3. **One Canonical Scheduler (`hanzoai/tasks`)**:
    - All scheduled, recurring, delayed, and durable asynchronous jobs across Zoo (PoAI epoch settlement, conservation split sweeps, explorer compactions, PQ certificate/key rotations, backup integrity probes) MUST be registered with and executed by **`hanzoai/tasks`**.
    - Ad-hoc Kubernetes `CronJob` sprawl, host `crontab` entries, and uncoordinated in-process ticker loops for cluster-wide jobs are prohibited.
@@ -121,7 +121,7 @@ Conforming Zoo repositories and cluster deployments MUST pass the following auto
 | **Dependency Ban Check** | `go.mod` / `go.sum` scan across Zoo Go services | Any `go.etcd.io/bbolt`, `github.com/boltdb/bolt`, `hashicorp/raft-boltdb`, `hashicorp/raft`, or `etcd/raft` dependency |
 | **Module Floor Check** | Minimum version verification | `zap-proto.io/go < v1.9.7`, `hanzo.ai/ha < v1.1.3`, or `github.com/luxfi/zapdb < v1.10.7` |
 | **IAM Auth Check** | API route and middleware audit | Any non-IAM JWT verifier, local password/OTP table, or unauthenticated privileged route |
-| **Manifest Digest & Workload Gate** | Production Kubernetes / Universe manifest lint | Unpinned image tags, single-arch-only builds, duplicate service workloads, or ad-hoc `CronJob` replacing `hanzoai/tasks` |
+| **Manifest Digest & Workload Gate** | Production Kubernetes / Universe manifest lint | Any `ghcr.io` or other external third-party registry production image reference (non-`oci.hanzo.ai`), unpinned image tags, single-arch-only builds, duplicate service workloads, or ad-hoc `CronJob` replacing `hanzoai/tasks` |
 | **Sandbox Isolation Gate** | Pod spec check for PoAI, sandbox, and build runners | Missing `runtimeClassName: kata-clh` or privileged `runc` execution |
 
 ## Security Considerations
@@ -129,7 +129,7 @@ Conforming Zoo repositories and cluster deployments MUST pass the following auto
 - **Elimination of Quantum-Vulnerable Curves & Downgrades**: Banning `P-256`/`P-384`/`P-521`, ECDSA/RSA, X25519-only internal links, and TLS 1.2 closes both Harvest-Now-Decrypt-Later (HNDL) and active downgrade vectors across Zoo's internal mesh while maintaining browser/client interoperability at the public edge via `TLS 1.3 + X25519MLKEM768`.
 - **Elimination of Split-Brain & Storage Stalls**: Consolidating onto `hanzo.ai/ha@v1.1.3+` over `luxfi/zapdb@v1.10.7+` removes multi-consensus split-brain surfaces (Raft vs Sentinel vs ZooKeeper) and eliminates `bbolt` write-lock bottlenecks, achieving `3.43 ms` certified failover with `2.04 ms` Pure-PQ mTLS.
 - **Hardware-Boundary Containment**: Running untrusted PoAI jobs, sandboxes, and builds inside `kata-clh` microVMs ensures guest kernel compromises cannot escape into host validators, KMS credentials, or co-located Zoo services.
-- **Zero-Trust Identity & Supply Chain**: Requiring `ML-DSA-65` Hanzo IAM JWTs and digest-pinned multi-arch `ghcr.io/zooai/*` images prevents credential sprawl and mutable-tag supply-chain substitution.
+- **Zero-Trust Identity & Sovereign Supply Chain**: Requiring `ML-DSA-65` Hanzo IAM JWTs and digest-pinned multi-arch `oci.hanzo.ai/zooai/*` images exclusively from the sovereign, S3-backed, IAM-gated `oci.hanzo.ai` registry (banning `ghcr.io` and external third-party registries for production) prevents credential sprawl, external registry custody loss, and mutable-tag supply-chain substitution.
 
 ## References
 

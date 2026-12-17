@@ -235,7 +235,7 @@ The full PQ stack closes the HNDL attack vector. An adversary who captures data 
 
 ### emptyDir Replaces PVC
 
-With continuous replication, all Zoo services use `emptyDir` for local storage. Quasar-fenced S3 is the source of truth. This eliminates block volume reattach latency and allows digest-pinned single workloads to schedule on any node in the cluster.
+With continuous replication, all Zoo services use `emptyDir` for local storage. Quasar-fenced S3 is the source of truth. This eliminates block volume reattach latency and allows digest-pinned single workloads — pulled exclusively from the sovereign, S3-backed, IAM-gated `oci.hanzo.ai` registry (`oci.hanzo.ai/zooai/*`, banning `ghcr.io` and external third-party registries for production per [ZIP-0823](./zip-0823-unified-pq-quasar-ha-zapdb-and-production-standard.md)) — to schedule on any node in the cluster.
 
 ### Regulatory Compliance
 
@@ -267,7 +267,9 @@ All three proposals share the same encryption layers, key derivation scheme, fra
 | HKDF prefix | `lux:replicate:` | `hanzo:replicate:` | `zoo:replicate:` |
 | S3 bucket | `lux-replicate-{env}` | `hanzo-replicate-{env}` | `zoo-replicate-{env}` |
 | Cluster | AWS + LAN K3s | AWS + LAN K3s | AWS + LAN K3s |
-| Sidecar image (digest-pinned multi-arch) | `ghcr.io/luxfi/replicate@sha256:...` | `ghcr.io/hanzoai/replicate@sha256:...` | `ghcr.io/zooai/replicate@sha256:...` |
+| Sidecar image (digest-pinned multi-arch, `oci.hanzo.ai` ONLY) | `oci.hanzo.ai/luxfi/replicate@sha256:...` | `oci.hanzo.ai/hanzoai/replicate@sha256:...` | `oci.hanzo.ai/zooai/replicate@sha256:...` |
+
+> **Sovereign Registry Mandate**: All production replication sidecar images MUST be pulled exclusively from the sovereign, S3-backed, Hanzo IAM-gated `oci.hanzo.ai` registry (`oci.hanzo.ai/zooai/*` for Zoo, `oci.hanzo.ai/luxfi/*` for Lux, `oci.hanzo.ai/hanzoai/*` for Hanzo) pinned by immutable SHA-256 digest. External third-party registries such as `ghcr.io` are prohibited for production deployments ([ZIP-0823](./zip-0823-unified-pq-quasar-ha-zapdb-and-production-standard.md)).
 
 ## Reference Implementation
 
