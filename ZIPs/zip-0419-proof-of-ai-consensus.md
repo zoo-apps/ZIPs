@@ -20,9 +20,11 @@ follow-on:
   - "luxfi/crypto/poi (2026, canonical Go verifier)"
   - "hanzo/engine poi.rs (2026, prover core)"
 created: 2024-06-15
-amended: 2026-06-24
-tags: [poai, proof-of-ai, consensus, validation, ai-compute, governance, post-quantum, blockchain]
+amended: 2026-12-17
+tags: [poai, proof-of-ai, consensus, validation, ai-compute, governance, post-quantum, blockchain, tri-network]
 requires: [403, 434]
+related-lps: [LP-0185, LP-0400, LP-5220]
+related-hips: [HIP-1146, HIP-1482]
 references: ZIP-002
 license: CC BY 4.0
 ---
@@ -400,3 +402,13 @@ streams the activation-trace transcript a challenger opens and Freivalds-verifie
 against the bound `reportData` -- is the increment that wires a live zen-model
 forward pass to the (already-built and tested) verifier, on-chain gate, and proof
 format. The proof system itself is canonical and enforced today.
+
+### Tri-Network Shared Open AI Mining (ZIP-0822 / LP-0185)
+
+Under [ZIP-0822](./zip-0822-tri-network-co-validation-poai-and-pq-public-goods.md)
+and Lux `LP-0185`, Zoo validators, unified desktop nodes ([ZIP-0806](./zip-0806-zoo-ai-desktop.md)),
+and isolated microVM sandboxes (`HIP-1146`) co-validate Zoo, Hanzo, and Lux over one
+shared Quasar BFT consensus authority (`LP-0400`) while mining PoAI across shared
+open model families (**Zen**, **Enso**, **Kai**). Completed jobs emit canonical
+post-quantum `ML-DSA-65` O11y-to-PoAI fleet compute receipts (`HIP-1482`) anchored
+to the exact Freivalds verifier and global no-double-mint `AIComputeRegistry` above.
