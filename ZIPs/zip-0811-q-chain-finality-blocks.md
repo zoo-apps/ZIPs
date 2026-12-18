@@ -28,9 +28,10 @@ O(1) in committee size; adding validators makes Z-Chain heavier,
 not Q-Chain.
 
 The full Q-Block wire schema, the canonical transcript-binding
-function (TupleHash256 over 23 axes with customisation
-`PULSAR-M-Q-BLOCK-V1`), and the 11-clause acceptance rule live in
-HIP-0079. ZIP-0811 pins the Zoo-side facts.
+function (TupleHash256 over 23 bound axes plus in-band tag `"Q-Chain"` with
+customization `QUASAR-Q-BLOCK-V1`), and the acceptance rule live in
+HIP-0079 / LP-4015 and `luxfi/consensus/protocol/quasar/qblock.go`. ZIP-0811
+pins the Zoo-side facts.
 
 ## Mirrored profile
 
