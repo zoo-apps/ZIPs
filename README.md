@@ -42,15 +42,15 @@ Zoo Labs Foundation publishes academic and technical papers documenting the rese
 
 ## ZIP Index
 
-150 proposals. Generated from the ZIP frontmatter by `scripts/index.py` -- edit the ZIP, not this table.
+151 proposals. Generated from the ZIP frontmatter by `scripts/index.py` -- edit the ZIP, not this table.
 
 `status:` is one word for a whole proposal, so it cannot say that Go has a thing and Rust does not. A ZIP may also carry `implementation-go`, `implementation-cpp`, `implementation-rust`. An empty cell is not `none` -- it means nobody has read that runtime yet, and the two are counted apart here.
 
 | | shipped | partial | none | not assessed |
 |:--|--:|--:|--:|--:|
-| Go | 2 | 13 | 4 | 131 |
-| C++ | 0 | 5 | 0 | 145 |
-| Rust | 0 | 6 | 0 | 144 |
+| Go | 2 | 13 | 4 | 132 |
+| C++ | 0 | 5 | 0 | 146 |
+| Rust | 0 | 6 | 0 | 145 |
 
 | Number | Title | Type | Status | Go | C++ | Rust |
 |:-------|:------|:-----|:-------|:--|:--|:--|
@@ -202,6 +202,7 @@ Zoo Labs Foundation publishes academic and technical papers documenting the rese
 | [ZIP-0821](./ZIPs/zip-0821-multi-client-protocol-interoperability-vm-abi-and-conformance.md) | Multi-Client Protocol Interoperability, VM ABI, and Confo... | Standards Track | Draft | partial | partial | partial |
 | [ZIP-0822](./ZIPs/zip-0822-tri-network-co-validation-poai-and-pq-public-goods.md) | Tri-Network Co-Validation, Shared Open AI Mining (PoAI), ... | Standards Track | Draft | partial | partial | partial |
 | [ZIP-0823](./ZIPs/zip-0823-unified-pq-quasar-ha-zapdb-and-production-standard.md) | Unified Post-Quantum Transport, Quasar HA, ZapDB Storage,... | Standards Track | Final | shipped | partial | partial |
+| [ZIP-0824](./ZIPs/zip-0824-post-quantum-native-bitcoin-zbtc-p2qrh.md) | Post-Quantum Native Bitcoin (BIP-360 P2QRH) for ZBTC and ... | Standards Track | Draft | - | - | - |
 | [ZIP-0901](./ZIPs/zip-0901-beluga-l3-thinking-chain-architecture.md) | Beluga L3 Thinking-Chain Architecture | Standards Track | Draft | partial | - | - |
 | [ZIP-0902](./ZIPs/zip-0902-proof-of-thought-receipts-on-zoo.md) | Proof-of-Thought Receipts on Zoo | Standards Track | Draft | none | - | - |
 ## ZIP Process
