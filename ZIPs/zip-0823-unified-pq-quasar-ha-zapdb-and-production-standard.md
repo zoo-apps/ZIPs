@@ -53,9 +53,9 @@ Every network boundary in Zoo MUST enforce exactly one of two cryptographic tier
 Normative Tier 1 & Tier 2 rules:
 
 1. **Zero `P-256` Anywhere**: NIST classical curves (`P-256` / `secp256r1` / `prime256v1`, `P-384`, `P-521`) MUST NOT be offered in TLS `supported_groups`, certificate key generation, internal mTLS identities, or ZAP session handshakes.
-2. **Pure-PQ Internal Lock**: Internal Zoo services MUST configure TLS 1.3 exclusively with `MLKEM1024` key exchange and `ML-DSA-65` (standard) or `ML-DSA-87` (high-value treasury, bridge governance, and root CA) peer certificates through `zap-proto.io/go@v1.9.7+` and `hanzo.ai/ha@v1.1.3+`. Any peer presenting an ECDSA, RSA, or X25519-only handshake MUST be rejected prior to application frame processing.
+2. **Default Strict Pure-PQ with Explicit Legacy Opt-Out**: Internal Zoo services MUST enforce Pure-PQ `TLS 1.3` with **NIST FIPS 203 `ML-KEM-1024`** (`MLKEM1024`) key exchange and **NIST FIPS 204 `ML-DSA-65`** (standard) or **`ML-DSA-87`** (high-value treasury, bridge governance, and root CA) mutual authentication (`mTLS`) **by default and fail-closed** through `zap-proto.io/go@v1.9.7+` and `hanzo.ai/ha@v1.1.3+`. Any peer presenting an ECDSA, RSA, or X25519-only handshake on internal paths MUST be rejected prior to application frame processing. Interoperability with legacy classical peers is permitted **only** via an explicit, typed opt-out scoped to an external edge adapter boundary — never via silent downgrade or ambient environment switches.
 3. **Public Edge Lock**: All public ingress listeners for `zoo.ngo`, `zoo.network`, and Zoo services MUST enforce `MinVersion = TLS 1.3` and negotiate **`X25519MLKEM768`**. `TLS 1.2` and `P-256` curves MUST be disabled at the edge terminator.
-4. **Relationship to Prior PQ ZIPs**: This section sharpens [ZIP-0005](./zip-0005-post-quantum-security-for-defi-nfts.md), [ZIP-0803](./zip-0803-encrypted-streaming-replication.md), and [ZIP-0816](./zip-0816-session-kem.md) by mandating Pure-PQ `MLKEM1024 + ML-DSA-65/87` for all internal transport and removing all classical ECDHE/P-256 allowances.
+4. **Relationship to Prior PQ ZIPs**: This section sharpens [ZIP-0005](./zip-0005-post-quantum-security-for-defi-nfts.md), [ZIP-0803](./zip-0803-encrypted-streaming-replication.md), and [ZIP-0816](./zip-0816-session-kem.md) by mandating Pure-PQ `ML-KEM-1024 + FIPS 204 ML-DSA-65/87` as the default strict posture for all internal transport with explicit opt-out required for legacy external adapters.
 
 ### 2. Unified Quasar HA Consensus & Fencing
 
@@ -151,11 +151,12 @@ Conforming Zoo repositories and cluster deployments MUST pass the following auto
 - [ZIP-0816](./zip-0816-session-kem.md): Session KEM
 - [ZIP-0818](./zip-0818-bridge-pq-only-profile.md): Bridge PQ-Only Profile
 - [ZIP-0822](./zip-0822-tri-network-co-validation-poai-and-pq-public-goods.md): Tri-Network Co-Validation, Shared Open AI Mining (PoAI), and Post-Quantum Public-Goods Security
-- `HIP-1482`: Quasar Infrastructure HA, Fencing, Dataservice Contracts, and O11y-to-PoAI Compute Receipts (`hanzoai/hips`)
-- `HIP-1146`: Sandbox — A Lease on Isolated Compute (`hanzoai/hips`)
-- `LP-0185`: Tri-Network Co-Validation, Shared Open AI Mining (PoAI), and Post-Quantum Public-Goods Security (`luxfi/lps`)
-- `LP-0400`: Blockchain-Native Datastore — Quasar-Coordinated OLAP & Unified Coordination Boundary (`luxfi/lps`)
-- NIST FIPS 203 (ML-KEM), NIST FIPS 204 (ML-DSA), NIST FIPS 205 (SLH-DSA)
+- `HIP-1482`: Quasar Infrastructure HA, Fencing, Dataservice Contracts, and O11y-to-PoAI Compute Receipts ([hips.hanzo.ai](https://hips.hanzo.ai))
+- `HIP-1146`: Sandbox — A Lease on Isolated Compute ([hips.hanzo.ai](https://hips.hanzo.ai))
+- `LP-0185`: Tri-Network Co-Validation, Shared Open AI Mining (PoAI), and Post-Quantum Public-Goods Security ([lps.lux.network](https://lps.lux.network))
+- `LP-0400`: Blockchain-Native Datastore — Quasar-Coordinated OLAP & Unified Coordination Boundary ([lps.lux.network](https://lps.lux.network))
+- Research Papers: [papers.zoo.ngo](https://papers.zoo.ngo) · [papers.hanzo.ai](https://papers.hanzo.ai) · [papers.lux.network](https://papers.lux.network)
+- NIST FIPS 203 (ML-KEM-1024), NIST FIPS 204 (ML-DSA-65 / ML-DSA-87), NIST FIPS 205 (SLH-DSA)
 
 ## Copyright
 

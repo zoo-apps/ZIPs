@@ -89,15 +89,15 @@ Zoo inherits its post-quantum finality and transport security directly from Lux 
 
 ### 5. Verified Reference Fleet Evidence (`2026-12-17 UTC`)
 
-The tri-network single-Quasar stack specified here and in `LP-0185` / `LP-0400` / `HIP-1482` has been validated on the upgraded **`v0.6.6` 5-node heterogeneous ARM64/x86_64/Apple Silicon reference fleet** (`dgx`, `evo`, `van`, `isis`, `ra`; sanitized, zero internal addresses):
+The tri-network single-Quasar stack specified here and in `LP-0185` / `LP-0400` / `HIP-1482` has been validated on the upgraded **`v0.6.6` 5-node heterogeneous ARM64/x86_64/Apple Silicon reference fleet** (sanitized, zero internal addresses):
 
 - **5-Node Quasar Consensus Authority (`v0.6.6`)**: **`quorum = 4/5` (`ML-DSA-65`)** with **`36/36` active peer mesh links** across all 9 co-validated chains, 1 daemon per host, zero duplicate signers, and **100% height parity** across all 5 validators (`zoo/mainnet` `841`, `lux/mainnet` `1,082,822`, `hanzo/testnet` `121`; **`600/600` zero-error `:19630` EVM RPCs**, LAN `5.23–16.61 ms` p50, remote Apple Silicon `28.04–64.31 ms` p50).
 - **Live `4/5` `ML-DSA-65` Quorum Convergence**: Retry-to-finality **`402.62 ms` p50** (`912.58 ms` p95) on `zoo/mainnet`, **`147.53 ms` p50** (`598.61 ms` p95) on `zoo/testnet`, **`265.74 ms` p50** on `lux/mainnet`, and **`387.42 ms` p50** on `hanzo/testnet` (60 s heartbeat cadence).
 - **Native Explorer, AMM Subgraph, DEX & Bridge**: Cluster-local (`20/20` HTTP 200) Explorer `v1.5.59` (9 chains) `/health` **`3.89 ms`** p50, Zoo stats **`37.40 ms`** p50 (public HTTPS `203.9–215.7 ms`), in-process GraphQL AMM subgraph **`zoo/amm` `6.65 ms` p50** and **`cchain/amm` `3.19–10.32 ms` p50** (public HTTPS `110–125 ms`), DEX `trade` **`3.54 ms`** p50, and `lux-bridge` `/api/tokens` **`4.58 ms`** p50.
-- **Shared Local AI Engine (`hanzo-engine` / `kai-2` / `zen7`)**: `dgx` CUDA `kai-2` guard **`2.57 ms` p50 / `3.97 ms` p95**, `zen7` streaming TTFT **`377.56 ms` p50** (`7.24 tok/s` p50 under live shared load), and `api.hanzo.ai/v1/models` **568 models** (`125.48 ms` p50; external synthetic qualify **`19/19` PASS** at `09:45:41Z`).
+- **Shared Local AI Engine (`hanzo-engine` / `kai-2` / `zen7`)**: CUDA node `kai-2` guard **`2.57 ms` p50 / `3.97 ms` p95**, `zen7` streaming TTFT **`377.56 ms` p50** (`7.24 tok/s` p50 under live shared load), and `api.hanzo.ai/v1/models` **568 models** (`125.48 ms` p50; external synthetic qualify **`19/19` PASS** at `09:45:41Z`).
 - **BFT-4 Fenced S3 Quasar Master & MicroVM Benchmarks**: **`41.26 ms/op`** verified write fencing (`hanzoai/s3#79`), **`960.1 MB/s`** NVMe / **`1,271.3 MB/s`** tmpfs 8 MiB PUT (`#77`), `0.0047–0.0073` core idle (`#76`); `hanzo-vm 2.1.0` (`#8/#9`) ARM64 cold `177.6 ms` / pause-resume `0.77 ms`, x86_64 cold `250.4 ms` / memory restore `38.9 ms`, fenced S3 restore `27.1 ms`.
 - **LP-0400 Keeper Wire Server over Quasar BFT**: **`24/24 ha::tests` PASS** and **`8/8` live shadow `ReplicatedMergeTree` qualification PASS** (`hanzoai/node#121`, zero NuRaft / zero ClickHouse Keeper).
-- **Explicit Held Production Cutovers**: Live S3 Quasar master writer cutover (`010`) is **HELD** pending backup + reconciliation; live Datastore `<keeper_server>` cutover is **HELD** (`hanzo-inc/universe#495`/`#496`); `SANDBOX_KATA_FC` is **HELD OFF** in prod Cloud; full-node SQL/KV HA failover qualification is **IN PROGRESS**.
+- **Explicit Held Production Cutovers**: Live S3 Quasar master writer cutover (`010`) is **HELD** pending backup + reconciliation; live Datastore `<keeper_server>` cutover is **HELD** pending backup and migration verification; `SANDBOX_KATA_FC` is **HELD OFF** in prod Cloud; full-node SQL/KV HA failover qualification is **IN PROGRESS**.
 
 ## Security Considerations
 
