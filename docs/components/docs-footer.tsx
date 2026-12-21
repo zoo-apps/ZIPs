@@ -10,39 +10,42 @@ export function DocsFooter() {
           <div>
             <h3 className="font-semibold text-sm mb-3">Categories</h3>
             <ul className="space-y-2 text-sm text-muted-foreground">
-              <li><Link href="/docs/category/core" className="hover:text-foreground transition-colors">Core & Governance</Link></li>
+              <li><Link href="/docs/category/core" className="hover:text-foreground transition-colors">Core &amp; Governance</Link></li>
               <li><Link href="/docs/category/defi" className="hover:text-foreground transition-colors">DeFi for Impact</Link></li>
-              <li><Link href="/docs/category/ai" className="hover:text-foreground transition-colors">AI & ML</Link></li>
-              <li><Link href="/docs/category/wildlife" className="hover:text-foreground transition-colors">Wildlife & ESG</Link></li>
+              <li><Link href="/docs/category/ai" className="hover:text-foreground transition-colors">AI &amp; ML</Link></li>
+              <li><Link href="/docs/category/wildlife" className="hover:text-foreground transition-colors">Wildlife &amp; ESG</Link></li>
               <li><Link href="/docs/category/research" className="hover:text-foreground transition-colors">DeSci</Link></li>
             </ul>
           </div>
-          {/* Documentation */}
+          {/* Documentation & Papers */}
           <div>
-            <h3 className="font-semibold text-sm mb-3">Documentation</h3>
+            <h3 className="font-semibold text-sm mb-3">Standards &amp; Papers</h3>
             <ul className="space-y-2 text-sm text-muted-foreground">
               <li><Link href="/docs" className="hover:text-foreground transition-colors">All Proposals</Link></li>
-              <li><a href="https://github.com/zoo-labs/zips/blob/main/CONTRIBUTING.md" target="_blank" rel="noopener noreferrer" className="hover:text-foreground transition-colors">Contributing Guide</a></li>
-              <li><a href="https://github.com/zoo-labs/zips" target="_blank" rel="noopener noreferrer" className="hover:text-foreground transition-colors">GitHub Repository</a></li>
+              <li><Link href="/papers" className="hover:text-foreground transition-colors">Research Papers Index</Link></li>
+              <li><Link href="/docs/zip-0823-unified-pq-quasar-ha-zapdb-and-production-standard" className="hover:text-foreground transition-colors">Pure-PQ Standard (ZIP-0823)</Link></li>
+              <li><a href="https://papers.zoo.ngo" target="_blank" rel="noopener noreferrer" className="hover:text-foreground transition-colors">papers.zoo.ngo</a></li>
+              <li><a href="https://proofs.zoo.ngo" target="_blank" rel="noopener noreferrer" className="hover:text-foreground transition-colors">proofs.zoo.ngo</a></li>
             </ul>
           </div>
-          {/* Ecosystem */}
+          {/* Cross-Ecosystem */}
           <div>
-            <h3 className="font-semibold text-sm mb-3">Ecosystem</h3>
+            <h3 className="font-semibold text-sm mb-3">Cross-Ecosystem</h3>
             <ul className="space-y-2 text-sm text-muted-foreground">
-              <li><a href="https://zoo.ngo" target="_blank" rel="noopener noreferrer" className="hover:text-foreground transition-colors">Zoo Labs Foundation</a></li>
-              <li><a href="https://docs.zoo.ai" target="_blank" rel="noopener noreferrer" className="hover:text-foreground transition-colors">Zoo Docs</a></li>
-              <li><a href="https://lux.network" target="_blank" rel="noopener noreferrer" className="hover:text-foreground transition-colors">Lux Network</a></li>
-              <li><a href="https://hanzo.ai" target="_blank" rel="noopener noreferrer" className="hover:text-foreground transition-colors">Hanzo AI</a></li>
+              <li><a href="https://hips.hanzo.ai" target="_blank" rel="noopener noreferrer" className="hover:text-foreground transition-colors">Hanzo HIPs (hips.hanzo.ai)</a></li>
+              <li><a href="https://papers.hanzo.ai" target="_blank" rel="noopener noreferrer" className="hover:text-foreground transition-colors">Hanzo Papers (papers.hanzo.ai)</a></li>
+              <li><a href="https://lps.lux.network" target="_blank" rel="noopener noreferrer" className="hover:text-foreground transition-colors">Lux LPs (lps.lux.network)</a></li>
+              <li><a href="https://papers.lux.network" target="_blank" rel="noopener noreferrer" className="hover:text-foreground transition-colors">Lux Papers (papers.lux.network)</a></li>
             </ul>
           </div>
           {/* Community */}
           <div>
-            <h3 className="font-semibold text-sm mb-3">Community</h3>
+            <h3 className="font-semibold text-sm mb-3">Zoo Labs</h3>
             <ul className="space-y-2 text-sm text-muted-foreground">
-              <li><a href="https://github.com/zoo-labs/zips/discussions" target="_blank" rel="noopener noreferrer" className="hover:text-foreground transition-colors">Discussions</a></li>
-              <li><a href="https://github.com/zoo-labs" target="_blank" rel="noopener noreferrer" className="hover:text-foreground transition-colors">GitHub</a></li>
-              <li><a href="https://x.com/zaboratory" target="_blank" rel="noopener noreferrer" className="hover:text-foreground transition-colors">X (Twitter)</a></li>
+              <li><a href="https://zoo.ngo" target="_blank" rel="noopener noreferrer" className="hover:text-foreground transition-colors">Zoo Labs Foundation</a></li>
+              <li><a href="https://github.com/zoo-apps/ZIPs" target="_blank" rel="noopener noreferrer" className="hover:text-foreground transition-colors">GitHub (zoo-apps/ZIPs)</a></li>
+              <li><a href="https://github.com/zoo-apps/papers" target="_blank" rel="noopener noreferrer" className="hover:text-foreground transition-colors">Papers Repository</a></li>
+              <li><a href="https://huggingface.co/zenlm" target="_blank" rel="noopener noreferrer" className="hover:text-foreground transition-colors">ZenLM Models</a></li>
             </ul>
           </div>
         </div>
@@ -53,8 +56,8 @@ export function DocsFooter() {
             <Logo size={20} />
             <span>Zoo Labs Foundation</span>
           </div>
-          <p className="text-xs text-muted-foreground">
-            Building open AI infrastructure for wildlife conservation and decentralized science.
+          <p className="text-xs font-mono text-muted-foreground">
+            Pure-PQ Native: ML-KEM-1024 + FIPS 204 ML-DSA-65 (strict default)
           </p>
         </div>
       </div>

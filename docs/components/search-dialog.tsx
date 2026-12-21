@@ -126,7 +126,7 @@ export function SearchDialog() {
           label: 'Edit on GitHub',
           description: `Edit ZIP-${currentZIP} source`,
           icon: <GitBranch className="h-4 w-4" />,
-          action: () => window.open(`https://github.com/zoo-labs/zips/edit/main/ZIPs/zip-${currentZIP}.md`, '_blank'),
+          action: () => window.open(`https://github.com/zoo-apps/ZIPs/edit/main/ZIPs/zip-${currentZIP}.md`, '_blank'),
           keywords: ['edit', 'github', 'source', 'modify'],
         },
         {
@@ -134,7 +134,7 @@ export function SearchDialog() {
           label: 'View Raw Markdown',
           description: 'See the raw markdown file',
           icon: <FileText className="h-4 w-4" />,
-          action: () => window.open(`https://raw.githubusercontent.com/zoo-labs/zips/main/ZIPs/zip-${currentZIP}.md`, '_blank'),
+          action: () => window.open(`https://raw.githubusercontent.com/zoo-apps/ZIPs/main/ZIPs/zip-${currentZIP}.md`, '_blank'),
           keywords: ['raw', 'markdown', 'source'],
         },
         {
@@ -142,7 +142,7 @@ export function SearchDialog() {
           label: 'Join Discussion',
           description: 'Discuss on GitHub',
           icon: <MessageSquare className="h-4 w-4" />,
-          action: () => window.open(`https://github.com/zoo-labs/zips/discussions`, '_blank'),
+          action: () => window.open(`https://github.com/zoo-apps/ZIPs/discussions`, '_blank'),
           keywords: ['discuss', 'forum', 'comment', 'feedback'],
         },
       ];

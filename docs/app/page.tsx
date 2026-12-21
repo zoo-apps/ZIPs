@@ -93,8 +93,14 @@ export default function HomePage() {
                 Browse ZIPs
                 <ArrowRight className="size-4" />
               </Link>
+              <Link
+                href="/papers"
+                className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-lg border border-border font-medium hover:bg-muted transition-colors"
+              >
+                Research Papers
+              </Link>
               <a
-                href="https://github.com/zoo-labs/zips"
+                href="https://github.com/zoo-apps/ZIPs"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-lg border border-border font-medium hover:bg-muted transition-colors"
@@ -269,30 +275,74 @@ export default function HomePage() {
         </section>
       )}
 
+      {/* Pure-PQ Native Standard & Cross-Ecosystem */}
+      <section className="py-16 border-b border-border">
+        <div className="container max-w-6xl mx-auto px-4">
+          <div className="rounded-xl border border-border bg-card p-6 md:p-8 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+            <div className="max-w-2xl">
+              <p className="text-xs font-mono uppercase tracking-wider text-muted-foreground mb-2">
+                Pure-PQ Native Standard · ZIP-0823
+              </p>
+              <h2 className="text-2xl font-bold mb-2">
+                ML-KEM-1024 + FIPS 204 ML-DSA-65 by Default
+              </h2>
+              <p className="text-sm text-muted-foreground leading-relaxed">
+                All internal Zoo transport, ZAP meshes, Quasar HA consensus, and identity rollups
+                enforce strict Pure Post-Quantum cryptography by default with explicit typed opt-out
+                required for legacy external adapters—aligned with{' '}
+                <a href="https://hips.hanzo.ai" target="_blank" rel="noopener noreferrer" className="text-foreground underline underline-offset-4">
+                  hips.hanzo.ai
+                </a>{' '}
+                and{' '}
+                <a href="https://lps.lux.network" target="_blank" rel="noopener noreferrer" className="text-foreground underline underline-offset-4">
+                  lps.lux.network
+                </a>
+                .
+              </p>
+            </div>
+            <div className="flex flex-wrap gap-3 shrink-0">
+              <Link
+                href="/docs/zip-0823-unified-pq-quasar-ha-zapdb-and-production-standard"
+                className="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg bg-foreground text-background text-sm font-medium hover:bg-foreground/90 transition-colors"
+              >
+                Read ZIP-0823
+                <ArrowRight className="size-4" />
+              </Link>
+              <Link
+                href="/papers"
+                className="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg border border-border text-sm font-medium hover:bg-muted transition-colors"
+              >
+                Papers &amp; Proofs
+              </Link>
+            </div>
+          </div>
+        </div>
+      </section>
+
       {/* CTA */}
       <section className="py-20 border-t border-border">
         <div className="container max-w-6xl mx-auto px-4 text-center">
           <h2 className="text-3xl font-bold mb-4">Ready to contribute?</h2>
           <p className="text-muted-foreground max-w-2xl mx-auto mb-8">
-            Join the Zoo community and help shape the future of decentralized AI and wildlife conservation.
-            Submit your own ZIP or contribute to existing proposals.
+            Join the Zoo community and help shape the future of decentralized AI, post-quantum
+            standards, and wildlife conservation. Submit your own ZIP or explore our research papers.
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
             <a
-              href="https://github.com/zoo-labs/zips/blob/main/CONTRIBUTING.md"
+              href="https://github.com/zoo-apps/ZIPs"
               target="_blank"
               rel="noopener noreferrer"
               className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-lg bg-foreground text-background font-medium hover:bg-foreground/90 transition-colors"
             >
-              Read Contributing Guide
+              Contribute on GitHub
             </a>
             <a
-              href="https://github.com/zoo-labs/zips/discussions"
+              href="https://papers.zoo.ngo"
               target="_blank"
               rel="noopener noreferrer"
               className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-lg border border-border font-medium hover:bg-muted transition-colors"
             >
-              Join Discussions
+              Explore papers.zoo.ngo
             </a>
           </div>
         </div>

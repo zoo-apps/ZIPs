@@ -43,28 +43,42 @@ export function HomeHeader() {
           </Link>
 
           {/* Center: Nav */}
-          <nav className="hidden md:flex items-center gap-6">
+          <nav className="hidden md:flex items-center gap-5">
             <Link
               href="/docs"
               className="text-sm text-muted-foreground hover:text-foreground transition-colors"
             >
               Proposals
             </Link>
+            <Link
+              href="/papers"
+              className="text-sm text-muted-foreground hover:text-foreground transition-colors"
+            >
+              Papers
+            </Link>
             <a
-              href="https://github.com/zoo-labs/zips"
+              href="https://hips.hanzo.ai"
               target="_blank"
               rel="noopener noreferrer"
               className="text-sm text-muted-foreground hover:text-foreground transition-colors"
             >
-              Contribute
+              Hanzo HIPs
             </a>
             <a
-              href="https://github.com/zoo-labs/zips/discussions"
+              href="https://lps.lux.network"
               target="_blank"
               rel="noopener noreferrer"
               className="text-sm text-muted-foreground hover:text-foreground transition-colors"
             >
-              Discussions
+              Lux LPs
+            </a>
+            <a
+              href="https://github.com/zoo-apps/ZIPs"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-sm text-muted-foreground hover:text-foreground transition-colors"
+            >
+              GitHub
             </a>
           </nav>
 
@@ -83,7 +97,7 @@ export function HomeHeader() {
 
             {/* GitHub */}
             <a
-              href="https://github.com/zoo-labs/zips"
+              href="https://github.com/zoo-apps/ZIPs"
               target="_blank"
               rel="noopener noreferrer"
               className="p-2 text-muted-foreground hover:text-foreground transition-colors"

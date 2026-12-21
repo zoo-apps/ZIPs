@@ -12,8 +12,8 @@ Zoo Improvement Proposals (ZIPs) are the primary mechanism for proposing new fea
 - **Verifiable AI Compute**: Proof of AI (PoAI) consensus mechanism ensuring quality and authenticity of AI inference and training work
 - **Fair Distribution**: Historic October 2021 genesis with 100% airdrop to CryptoZoo community - no presale, no VC allocation
 
-**Website**: [zoo.ngo](https://zoo.ngo) | **AI Chat**: [ai.zoo.ngo](https://ai.zoo.ngo) | **Training Library**: [gym.zoo.ngo](https://gym.zoo.ngo)
-**Blockchain**: [zoo.network](https://zoo.network) | **Models**: [zenlm.ai](https://zenlm.ai) | **Papers**: [github.com/zooai/papers](https://github.com/zooai/papers)
+**Website**: [zoo.ngo](https://zoo.ngo) | **ZIPs**: [zips.zoo.ngo](https://zips.zoo.ngo) | **Papers**: [papers.zoo.ngo](https://papers.zoo.ngo) | **Formal Proofs**: [proofs.zoo.ngo](https://proofs.zoo.ngo)
+**Cross-Ecosystem**: [Hanzo HIPs](https://hips.hanzo.ai) | [Hanzo Papers](https://papers.hanzo.ai) | [Lux LPs](https://lps.lux.network) | [Lux Papers](https://papers.lux.network) | **Models**: [ZenLM](https://huggingface.co/zenlm)
 
 ## What is a ZIP?
 
@@ -30,15 +30,15 @@ A Zoo Improvement Proposal (ZIP) is a design document that provides information 
 - 📋 View all ZIPs: the [ZIP Index](#zip-index) below, or browse them at [zips.zoo.ngo](https://zips.zoo.ngo)
 - 🔍 Check status: a ZIP's `status:` frontmatter is the source of truth; the index is generated from it
 
-## Core Research Papers
+## Core Research Papers & Pure-PQ Standards
 
-Zoo Labs Foundation publishes academic and technical papers documenting the research behind our protocols:
+Zoo Labs Foundation publishes academic research, ZenLM model papers, and formal soundness proofs at **[papers.zoo.ngo](https://papers.zoo.ngo)** (machine-readable index: [`papers.zoo.ngo/papers.json`](https://papers.zoo.ngo/papers.json), browseable via [zips.zoo.ngo/papers](https://zips.zoo.ngo/papers/)):
 
-- **[Zoo DSO Paper](https://github.com/zooai/papers/blob/main/zoo-dso.pdf)** - Decentralized Semantic Optimization: Byzantine-robust prior aggregation for collective AI intelligence
-- **[Zoo Genesis Whitepaper](https://github.com/zooai/papers/blob/main/zoo-genesis-whitepaper.md)** - October 2021 foundational paper on AI agent-backed NFTs
-- **[Zen Models Documentation](https://zenlm.ai)** - Ultra-efficient frontier LLMs (600M-480B parameters)
-- **[Hanzo ASO](https://github.com/hanzoai/papers)** - Active Semantic Optimization (foundation for Zoo DSO)
-- **[Hanzo HMM](https://github.com/hanzoai/papers)** - Hamiltonian Market Maker for AI compute marketplace
+- **[Pure-PQ Native Standard (ZIP-0823)](./ZIPs/zip-0823-unified-pq-quasar-ha-zapdb-and-production-standard.md)** — `ML-KEM-1024 + FIPS 204 ML-DSA-65` default strict post-quantum transport with explicit opt-out for legacy edge adapters
+- **[ZenLM Open-Weight Series (Zen 5–8)](https://papers.zoo.ngo)** — Flagship architecture papers including [Zen 8 Neural MoE](https://papers.zoo.ngo/zen8-neural-moe/), [Zen 7](https://papers.zoo.ngo/zen7/), [Zen 6 & Ternary QAT](https://papers.zoo.ngo/zen6-ternary-qat/), and [Zen 5](https://papers.zoo.ngo/zen5/)
+- **[Formal Soundness Proofs](https://proofs.zoo.ngo)** — [Proof-of-Inference Soundness](https://papers.zoo.ngo/proof-of-inference-soundness/), [Proof-of-Inference Emission](https://papers.zoo.ngo/proof-of-inference-emission/), [Thinking Chains Soundness](https://papers.zoo.ngo/thinking-chains-soundness/), [Per-LLM Chain Soundness](https://papers.zoo.ngo/zoo-per-llm-chain-soundness/), and [Zoo DAO Governance Soundness](https://papers.zoo.ngo/zoo-dao-governance-soundness/)
+- **[Proof of AI & DSO/ASO](https://papers.zoo.ngo/zoo-poai-consensus/)** — CPU-verifiable useful compute, Decentralized Semantic Optimization, Active Semantic Optimization, and Hamiltonian Market Maker
+- **Cross-Ecosystem Standards**: [Hanzo HIPs](https://hips.hanzo.ai) · [Hanzo Papers](https://papers.hanzo.ai) · [Lux LPs](https://lps.lux.network) · [Lux Papers](https://papers.lux.network)
 
 ## ZIP Index
 
