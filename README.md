@@ -42,15 +42,15 @@ Zoo Labs Foundation publishes academic research, ZenLM model papers, and formal 
 
 ## ZIP Index
 
-151 proposals. Generated from the ZIP frontmatter by `scripts/index.py` -- edit the ZIP, not this table.
+152 proposals. Generated from the ZIP frontmatter by `scripts/index.py` -- edit the ZIP, not this table.
 
 `status:` is one word for a whole proposal, so it cannot say that Go has a thing and Rust does not. A ZIP may also carry `implementation-go`, `implementation-cpp`, `implementation-rust`. An empty cell is not `none` -- it means nobody has read that runtime yet, and the two are counted apart here.
 
 | | shipped | partial | none | not assessed |
 |:--|--:|--:|--:|--:|
-| Go | 2 | 13 | 4 | 132 |
-| C++ | 0 | 5 | 0 | 146 |
-| Rust | 0 | 6 | 0 | 145 |
+| Go | 2 | 13 | 4 | 133 |
+| C++ | 0 | 5 | 0 | 147 |
+| Rust | 0 | 7 | 0 | 145 |
 
 | Number | Title | Type | Status | Go | C++ | Rust |
 |:-------|:------|:-----|:-------|:--|:--|:--|
@@ -90,6 +90,7 @@ Zoo Labs Foundation publishes academic research, ZenLM model papers, and formal 
 | [ZIP-0037](./ZIPs/zip-0037-azorius-sub-dao-structure.md) | Azorius Sub-DAO Structure | Standards Track | Draft | - | - | - |
 | [ZIP-0042](./ZIPs/zip-0042-cross-ecosystem-interoperability-standard.md) | Cross-Ecosystem Interoperability Standard | Standards Track | Draft | - | - | - |
 | [ZIP-0043](./ZIPs/zip-0043-joint-multi-client-conformance.md) | Joint Multi-Client Conformance | Standards Track | Draft | partial | partial | partial |
+| [ZIP-0095](./ZIPs/zip-0095-leaderless-permissionless-open-superintelligence-protocol.md) | Leaderless Permissionless Open Superintelligence Protocol... | Standards Track | Draft | - | - | partial |
 | [ZIP-0100](./ZIPs/zip-0100-zoo-contract-registry.md) | Zoo Contract Registry | Standards Track | Living | - | - | - |
 | [ZIP-0101](./ZIPs/zip-0101-conservation-bond-protocol.md) | Conservation Bond Protocol | Standards Track | Draft | - | - | - |
 | [ZIP-0102](./ZIPs/zip-0102-impact-yield-vaults.md) | Impact Yield Vaults | Standards Track | Draft | - | - | - |
