@@ -9,7 +9,6 @@ category: Core
 created: 2025-01-15
 tags: [meta-transactions, gasless, relay, conservation]
 ---
-
 # ZIP-0029: Gasless Transactions for Conservation
 
 ## Abstract
@@ -186,7 +185,7 @@ The Zoo SDK (ZIP-0028) transparently handles meta-transactions:
 
 ```typescript
 const client = new ZooClient({
-  rpcUrl: "https://api.zoo.network/ext/bc/zoo/rpc",
+  rpcUrl: "https://api.zoo.network/v1/chain/zoo/rpc",
   relayUrl: "https://relay.zoo.network",  // Meta-transaction relay
   gasless: true,  // Enable gasless mode for sponsored actions
 });

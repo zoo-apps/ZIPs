@@ -11,7 +11,6 @@ traces-from: "Whitepaper section 23 (Open Source)"
 created: 2025-01-15
 tags: [sdk, developer-tools, api, client-library]
 ---
-
 # ZIP-0028: Zoo SDK Specification
 
 ## Abstract
@@ -184,7 +183,7 @@ enum ZooErrorCode {
 import zoo
 
 async def main():
-    client = zoo.Client("https://api.zoo.network/ext/bc/zoo/rpc")
+    client = zoo.Client("https://api.zoo.network/v1/chain/zoo/rpc")
 
     # Check conservation fund balance
     balance = await client.treasury.get_fund_balance("conservation")

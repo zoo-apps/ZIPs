@@ -3,13 +3,12 @@ zip: 0100
 title: Zoo Contract Registry
 author: Zoo Labs Foundation
 type: Standards Track
-status: Active
+status: Living
 originated: 2021-10
 traces-from: "Whitepaper section 14 (NFT Marketplace)"
 created: 2025-12-23
 updated: 2025-12-23
 ---
-
 # ZIP-100: Zoo Contract Registry
 
 ## Abstract
@@ -32,9 +31,9 @@ The Zoo ecosystem requires a single source of truth for:
 
 | Chain | Chain ID | Native Token | RPC | Explorer |
 |-------|----------|--------------|-----|----------|
-| **Zoo Mainnet** | 200200 | ZOO | `http://127.0.0.1:9630/ext/bc/zy5VXh7K.../rpc` | TBD |
+| **Zoo Mainnet** | 200200 | ZOO | `http://127.0.0.1:9630/v1/chain/zy5VXh7K.../rpc` | TBD |
 | **Zoo Testnet** | 200201 | ZOO | TBD | TBD |
-| **Lux Mainnet** | 96369 | LUX | `http://127.0.0.1:9630/ext/bc/C/rpc` | TBD |
+| **Lux Mainnet** | 96369 | LUX | `http://127.0.0.1:9630/v1/chain/c/rpc` | TBD |
 
 ### Genesis Parameters
 
