@@ -1,0 +1,26 @@
+# Build outputs
+docs/.next/
+docs/.docs/
+docs/out/
+docs/public/search-index.json
+docs/node_modules/
+node_modules/
+.turbo/
+*.tsbuildinfo
+
+AGENTS.md
+GEMINI.md
+GROK.md
+QWEN.md
+*.aux
+*.log
+*.out
+*.toc
+*.fls
+*.fdb_latexmk
+*.bbl
+*.blg
+*.synctex.gz
+
+# Local symlinks to LLM.md
+CLAUDE.md
